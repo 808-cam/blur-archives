@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>blur archives</title>
+    <title>blur archive</title>
     <link rel="preconnect" href="https://googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link
@@ -26,237 +26,334 @@
       }
 
       body {
+        position: relative;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        padding: 2rem 1rem 1.25rem;
+        padding: 2.5rem 1rem 1.5rem;
         background-color: #9DB4EB;
-        font-family: "Press Start 2P", monospace;
-        color: #1f1916;
+        color: #141413;
+        overflow: hidden;
+        font-family: "Cormorant Garamond", Georgia, serif;
       }
 
-      .tv-wrapper {
+      /* Subtle Archival Paper Grain Overlay */
+      .paper-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      /* Drifting Ambient B&W Watercolor Washes */
+      .watercolor-layer {
+        position: fixed;
+        inset: -15%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .wash {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(55px);
+        opacity: 0.32;
+      }
+
+      .wash-black {
+        width: 460px;
+        height: 360px;
+        background: radial-gradient(circle, rgba(18, 18, 20, 0.75) 0%, rgba(18, 18, 20, 0) 72%);
+        mix-blend-mode: multiply;
+        top: 12%;
+        left: 18%;
+        animation: drift-ink-1 26s ease-in-out infinite alternate;
+      }
+
+      .wash-white {
+        width: 520px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 72%);
+        mix-blend-mode: screen;
+        bottom: 14%;
+        right: 16%;
+        animation: drift-ink-2 32s ease-in-out infinite alternate;
+      }
+
+      .wash-charcoal {
+        width: 380px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(30, 32, 38, 0.55) 0%, rgba(30, 32, 38, 0) 70%);
+        mix-blend-mode: multiply;
+        top: 52%;
+        left: 42%;
+        animation: drift-ink-3 28s ease-in-out infinite alternate;
+      }
+
+      @keyframes drift-ink-1 {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(90px, 55px) scale(1.18); }
+      }
+
+      @keyframes drift-ink-2 {
+        0% { transform: translate(0, 0) scale(1.05); }
+        100% { transform: translate(-85px, -60px) scale(0.92); }
+      }
+
+      @keyframes drift-ink-3 {
+        0% { transform: translate(0, 0) scale(0.95); }
+        100% { transform: translate(-60px, 45px) scale(1.15); }
+      }
+
+      /* Interactive Cursor Watercolor Trail Canvas */
+      #ink-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Main Centerpiece Container */
+      main {
+        position: relative;
+        z-index: 3;
         margin: auto;
         display: flex;
         flex-direction: column;
         align-items: center;
-        width: 100%;
-        max-width: 580px;
+        justify-content: center;
       }
 
-      /* Rabbit-Ear Antennas */
-      .antennas {
+      /* Hand-Drawn Pen & Ink Horizontal Oval Frame */
+      .sketch-oval-wrap {
         position: relative;
-        width: 220px;
-        height: 26px;
-      }
-
-      .antenna-left {
-        position: absolute;
-        bottom: 0;
-        left: 22px;
-        width: 82px;
-        height: 6px;
-        background: linear-gradient(180deg, #ffffff, #a8a29e);
-        border: 2px solid #57534e;
-        border-radius: 4px;
-        transform: rotate(-4deg);
-      }
-
-      .antenna-right {
-        position: absolute;
-        bottom: 2px;
-        right: 18px;
-        width: 88px;
-        height: 6px;
-        background: linear-gradient(180deg, #ffffff, #a8a29e);
-        border: 2px solid #57534e;
-        border-radius: 4px;
-        transform: rotate(7deg);
-      }
-
-      /* Cream Retro TV Outer Cabinet */
-      .tv-cabinet {
-        width: 100%;
-        background: linear-gradient(145deg, #f6eedc 0%, #e6d8be 100%);
-        border: 4px solid #cbb99a;
-        border-radius: 28px;
-        padding: 22px;
-        box-shadow:
-          0 24px 45px rgba(82, 54, 42, 0.22),
-          inset 0 4px 8px rgba(255, 255, 255, 0.85),
-          inset 0 -6px 12px rgba(173, 152, 120, 0.45);
-      }
-
-      /* Curved Burnt-Orange CRT Glass Screen */
-      .tv-screen {
-        position: relative;
-        width: 100%;
-        min-height: 360px;
-        border-radius: 36px / 28px;
-        background: radial-gradient(circle at 50% 38%, #ff6a1a 0%, #e0480c 68%, #9e2a04 100%);
-        border: 6px solid #3d2419;
-        box-shadow:
-          inset 0 0 38px rgba(45, 12, 2, 0.75),
-          inset -14px -14px 28px rgba(255, 190, 120, 0.22);
+        width: 256px;
+        height: 160px;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 2.25rem 1.5rem;
-        overflow: hidden;
+        margin-bottom: 2.25rem;
+        animation: gentle-float 7s ease-in-out infinite;
       }
 
-      /* Glossy Curved CRT Glass Highlight */
-      .tv-screen::before {
-        content: "";
+      @keyframes gentle-float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+
+      /* Hand-Sketched SVG Ink Rings Around the Oval */
+      .ink-ring-svg {
         position: absolute;
-        top: 10px;
-        right: 18px;
-        width: 42%;
-        height: 65%;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 65%);
-        border-radius: 50%;
+        inset: -8px;
+        width: calc(100% + 16px);
+        height: calc(100% + 16px);
         pointer-events: none;
+        z-index: 3;
+        filter: url(#pen-sketch);
       }
 
-      /* Subtle Retro Scanlines Inside Screen */
-      .tv-screen::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: repeating-linear-gradient(
-          to bottom,
-          rgba(0, 0, 0, 0) 0px,
-          rgba(0, 0, 0, 0) 2px,
-          rgba(35, 10, 0, 0.14) 3px,
-          rgba(35, 10, 0, 0.14) 4px
-        );
-        pointer-events: none;
-      }
-
-      /* Borderless Horizontal Elliptical Media Frame */
       .oval-media {
-        position: relative;
-        z-index: 2;
-        width: 240px;
-        height: 145px;
+        width: 244px;
+        height: 148px;
         border-radius: 50%;
         object-fit: cover;
-        border: none;
-        outline: none;
-        margin-bottom: 1.75rem;
         display: block;
-      }
-
-      /* Navigation Links Inside the Screen */
-      .tv-nav {
         position: relative;
         z-index: 2;
+        box-shadow: 0 12px 28px rgba(15, 20, 35, 0.22);
+      }
+
+      /* Navigation Links Underneath */
+      .archive-nav {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.9rem;
+        gap: 0.95rem;
       }
 
-      .tv-nav a {
-        color: #fff6e5;
+      .archive-nav a {
+        position: relative;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.55rem;
+        font-weight: 600;
+        font-style: italic;
+        letter-spacing: 0.04em;
+        color: #141413;
         text-decoration: none;
-        font-size: 0.85rem;
-        letter-spacing: 0.06em;
-        text-shadow: 2px 2px 0px #591804;
-        transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
+        padding: 0.15rem 0.9rem;
+        transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
         display: inline-block;
       }
 
+      /* Soft B&W Watercolor Bloom Behind Link on Hover */
+      .archive-nav a::before {
+        content: "";
+        position: absolute;
+        inset: 2px -6px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 75%);
+        opacity: 0;
+        transform: scale(0.6);
+        transition: opacity 0.25s ease, transform 0.28s ease;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      /* Hand-Drawn Ink Underline on Hover */
+      .archive-nav a::after {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        bottom: 2px;
+        height: 1.5px;
+        background: #141413;
+        filter: url(#pen-sketch);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.25s ease;
+      }
+
       /* Pop-Up Enlarge Effect on Hover */
-      .tv-nav a:hover {
-        transform: scale(1.28);
-        color: #fef08a;
-        text-shadow: 3px 3px 0px #3b0d00;
+      .archive-nav a:hover {
+        transform: scale(1.26);
+        color: #000000;
       }
 
-      /* Faded Cobalt-Blue Retro TV Base & Feet */
-      .tv-stand {
-        width: 92%;
-        height: 20px;
-        background: linear-gradient(180deg, #6b88be 0%, #4e699c 100%);
-        border: 3px solid #3c527a;
-        border-radius: 8px;
-        margin-top: -2px;
-        box-shadow: 0 10px 20px rgba(45, 58, 84, 0.25);
+      .archive-nav a:hover::before {
+        opacity: 1;
+        transform: scale(1.15);
       }
 
-      .tv-feet {
-        width: 82%;
-        display: flex;
-        justify-content: space-between;
-        padding: 0 18px;
-      }
-
-      .tv-foot {
-        width: 26px;
-        height: 12px;
-        background: #465f8f;
-        border-radius: 0 0 6px 6px;
+      .archive-nav a:hover::after {
+        transform: scaleX(1);
       }
 
       /* Minimal Bottom Copyright */
       footer {
-        font-family: "VT323", monospace;
-        font-size: 1.05rem;
-        color: #5c4d49;
-        letter-spacing: 0.04em;
+        position: relative;
+        z-index: 3;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.78rem;
+        color: #141413;
+        letter-spacing: 0.05em;
         text-align: center;
-        padding-top: 1.5rem;
+        opacity: 0.85;
       }
     </style>
   </head>
 
   <body>
-    <div class="tv-wrapper">
-      <div class="antennas">
-        <div class="antenna-left"></div>
-        <div class="antenna-right"></div>
-      </div>
+    <!-- SVG Filter for Authentic Hand-Drawn Fountain Pen Lines -->
+    <svg width="0" height="0" style="position: absolute;">
+      <defs>
+        <filter id="pen-sketch" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
 
-      <div class="tv-cabinet">
-        <div class="tv-screen">
-          <img
-            class="oval-media"
-            src="8F0B9309-7967-4062-9D0D-6CB43682F2ED_1_105_c.jpeg"
-            alt="blur archives"
-          />
-
-          <nav class="tv-nav" aria-label="Main sections">
-            <a href="index.html">blur archive</a>
-            <a href="gallery.html">gallery</a>
-            <a href="dispatches.html">dispatches</a>
-            <a href="sketches.html">sketches</a>
-            <a href="market.html">market</a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="tv-stand"></div>
-      <div class="tv-feet">
-        <div class="tv-foot"></div>
-        <div class="tv-foot"></div>
-      </div>
+    <!-- Drifting Ambient B&W Watercolor Washes & Paper Texture -->
+    <div class="watercolor-layer">
+      <div class="wash wash-black"></div>
+      <div class="wash wash-white"></div>
+      <div class="wash wash-charcoal"></div>
     </div>
+    <canvas id="ink-canvas"></canvas>
+    <div class="paper-grain"></div>
 
-    <footer>© 2026 . blur archive.</footer>
+    <main>
+      <div class="sketch-oval-wrap">
+        <!-- Hand-Sketched Double Pen-and-Ink Ellipse Border -->
+        <svg class="ink-ring-svg" viewBox="0 0 272 176" fill="none" xmlns="http://w3.org">
+          <ellipse cx="136" cy="88" rx="125" ry="77" stroke="#141413" stroke-width="1.4" stroke-opacity="0.85" />
+          <ellipse cx="137" cy="87" rx="128" ry="80" stroke="#141413" stroke-width="0.75" stroke-dasharray="18 6 42 8" stroke-opacity="0.65" />
+        </svg>
+
+        <!-- Horizontal Elliptical Photo (When ready for your looping video, replace <img> with:
+             <video class="oval-media" src="loop.mp4" autoplay loop muted playsinline></video>) -->
+        <img
+          class="oval-media"
+          src="8F0B9309-7967-4062-9D0D-6CB43682F2ED_1_105_c.jpeg"
+          alt="blur archive"
+        />
+      </div>
+
+      <nav class="archive-nav" aria-label="Main sections">
+        <a href="index.html">blur archive</a>
+        <a href="articles.html">articles</a>
+        <a href="sketches.html">sketches</a>
+        <a href="market.html">market</a>
+      </nav>
+    </main>
+
+    <footer>© 2026 . All rights reserved.</footer>
 
     <script>
-      const gem1 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto`;
-      const gem2 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23fde047' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23ffffff'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23facc15'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fef9c3'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto`;
-      let shine = false;
-      setInterval(() => {
-        shine = !shine;
-        document.body.style.cursor = shine ? gem2 : gem1;
-      }, 450);
-    </script>
-  </body>
-</html>
+      // 1. Shining Gold Gem Cursor Animation
+const gem1 = url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto;
+const gem2 = url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23fde047' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23ffffff'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23facc15'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fef9c3'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
+let shine = false;
+setInterval(() => {
+shine = !shine;
+document.body.style.cursor = shine ? gem2 : gem1;
+}, 450);
+// 2. Interactive B&W Watercolor Ink Bloom on Mouse Move
+const canvas = document.getElementById("ink-canvas");
+const ctx = canvas.getContext("2d");
+let drops = [];
+function resizeCanvas() {
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+let lastX = 0;
+let lastY = 0;
+window.addEventListener("mousemove", (e) => {
+const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+if (dist > 18) {
+lastX = e.clientX;
+lastY = e.clientY;
+drops.push({
+x: e.clientX + (Math.random() - 0.5) * 14,
+y: e.clientY + (Math.random() - 0.5) * 14,
+r: 8 + Math.random() * 12,
+maxR: 48 + Math.random() * 35,
+alpha: 0.16,
+isWhite: Math.random() > 0.45
+});
+}
+});
+function animateWatercolor() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+for (let i = drops.length - 1; i >= 0; i--) {
+const d = drops[i];
+d.r += (d.maxR - d.r) * 0.035;
+d.alpha *= 0.968;
+const grad = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+if (d.isWhite) {
+grad.addColorStop(0, rgba(255, 255, 255, ${d.alpha}));
+grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+} else {
+grad.addColorStop(0, rgba(18, 18, 22, ${d.alpha}));
+grad.addColorStop(1, "rgba(18, 18, 22, 0)");
+}
+ctx.fillStyle = grad;
+ctx.beginPath();
+ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+ctx.fill();
+if (d.alpha < 0.005) {
+drops.splice(i, 1);
+}
+}
+requestAnimationFrame(animateWatercolor);
+}
+animateWatercolor();
